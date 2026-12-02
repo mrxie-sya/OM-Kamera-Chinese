@@ -1,3 +1,5 @@
+**English** | [简体中文](README.zh-CN.md)
+
 # OM Kamera
 
 Open camera software for **Sony cameras with PlayMemories Camera Apps** – 28 models from 2012 to
@@ -12,7 +14,7 @@ as Claude use tools, so you can ask the assistant in plain language and it opera
 Tested on the a6000 and a7II; it should run on all PlayMemories cameras – see [Cameras](#cameras),
 reports welcome.
 
-The display is available in **English and German** (Setup → Sprache / Language).
+The display is available in **English, German and Chinese** (Setup → Sprache / Language).
 
 > Status: personal project, works well on the author's cameras. Use at your own risk –
 > the app talks to undocumented camera interfaces.
@@ -160,9 +162,22 @@ The native libraries are prebuilt in `app/src/main/jniLibs/armeabi`; to rebuild 
 
 ## Translation
 
-The app is written in German; English is applied when text is drawn, from
-`app/src/main/assets/lang/en.tsv` (German text, tab, English text). Texts that stay German in the
-English display are listed by the app at `/api/i18n` (remote control code required).
+The app is written in German; other languages are applied when text is drawn, from
+`app/src/main/assets/lang/<code>.tsv` (German text, tab, translated text): `en.tsv` for English,
+`zh.tsv` for Chinese. Texts that stay German in a translation are listed by the app at
+`/api/i18n` (remote control code required).
+
+A line either holds a whole text, a piece of a text that is put together at runtime (such as
+`"nach 10 min"`, leading and trailing spaces matter), or a pattern for texts with numbers in them,
+written as `re:` followed by a Java regular expression (`$1` … in the column on the right).
+
+To add another language: copy `en.tsv` to `<code>.tsv`, translate the right column, add the entry to
+`CODES` and `CHOICES` in `L.java`, and add the matching `remote_<code>.html`, `debug_<code>.html`
+and `mcp_tools_<code>.json` for the browser pages and the MCP interface.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) (also in [Chinese](CHANGELOG.zh-CN.md)).
 
 ## License
 

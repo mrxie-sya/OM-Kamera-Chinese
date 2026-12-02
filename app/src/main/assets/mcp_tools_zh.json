@@ -1,0 +1,454 @@
+[
+ {
+  "name": "status",
+  "description": "当前相机状态：型号、曝光模式、快门速度、光圈、曝光补偿、ISO、电池、存储卡是否在写入、对焦结果、应用界面状态（LIVE、FN、MENU、AF_MOVE）、自由点位置、AE 锁定，以及当前可见的全部设置及其数值。键名为德文（例如 modus = 模式，zeit = 快门速度，blende = 光圈，akku = 电池）。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {}
+  }
+ },
+ {
+  "name": "einstellungen",
+  "description": "列出设置及其内部值、显示文字和全部可选值。不带参数时只列出当前有意义的设置。调用 einstellung_setzen 需要 id 和 'werte' 中的一个值。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "gruppe": {
+     "type": "string",
+     "description": "只看一组：Aufnahme（拍摄）、Belichtung（曝光）、Bild（照片）、Fokus（对焦）或 Blitz（闪光）"
+    },
+    "alle": {
+     "type": "boolean",
+     "description": "同时显示当前无关或不可用的设置"
+    }
+   }
+  }
+ },
+ {
+  "name": "einstellung_setzen",
+  "description": "设置某一项。'wert'（值）是内部值或显示文字（例如 'burst-high' 或 'Continuous Hi'）。返回相机是否接受该值以及之后的实际值。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "设置的 id，例如 iso、ev、wb、drive、dro、afarea"
+    },
+    "wert": {
+     "type": "string",
+     "description": "新的值"
+    }
+   },
+   "required": [
+    "id",
+    "wert"
+   ]
+  }
+ },
+ {
+  "name": "belichtung",
+  "description": "像转拨盘一样按整档调整快门速度、光圈、程序偏移或曝光补偿。可用范围取决于模式（例如快门速度只在 S 和 M 下可调）。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "was": {
+     "type": "string",
+     "enum": [
+      "zeit",
+      "blende",
+      "shift",
+      "ev"
+     ]
+    },
+    "schritte": {
+     "type": "integer",
+     "description": "像拨盘一样的档位，正数顺时针、负数逆时针；范围 -10 到 10"
+    }
+   },
+   "required": [
+    "was",
+    "schritte"
+   ]
+  }
+ },
+ {
+  "name": "fokus",
+  "description": "像半按快门一样对焦并报告结果（OK、FAILED 或 NONE）。halten=true（保持）时快门保持半按，直到调用 fokus_loesen。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "halten": {
+     "type": "boolean"
+    }
+   }
+  }
+ },
+ {
+  "name": "fokus_loesen",
+  "description": "释放半按的快门。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {}
+  }
+ },
+ {
+  "name": "ausloesen",
+  "description": "对焦并拍摄一张，相当于完全按下快门。仅在快门控制交给应用时有效。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {}
+  }
+ },
+ {
+  "name": "taste",
+  "description": "在应用中按一个相机按键，例如操作 Fn 网格或菜单。之后用 quelle 为 'anzeige' 的 bild 查看屏幕内容。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "enum": [
+      "UP",
+      "DOWN",
+      "LEFT",
+      "RIGHT",
+      "ENTER",
+      "MENU",
+      "FN",
+      "DISP",
+      "DELETE",
+      "C1",
+      "C2",
+      "C3",
+      "WHEEL_CW",
+      "WHEEL_CCW",
+      "DIAL1_CW",
+      "DIAL1_CCW",
+      "DIAL2_CW",
+      "DIAL2_CCW",
+      "DIAL3_CW",
+      "DIAL3_CCW"
+     ]
+    },
+    "anzahl": {
+     "type": "integer",
+     "description": "按键次数，默认 1，最多 20"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  }
+ },
+ {
+  "name": "fokusfeld",
+  "description": "移动自由点（对焦区域“自由点”）。dx/dy 以网格步进（与相机一致，17 × 11），或用 mitte=true（居中），或直接用 x/y 表示相对画面的位置（-1000 到 1000）。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "dx": {
+     "type": "integer"
+    },
+    "dy": {
+     "type": "integer"
+    },
+    "mitte": {
+     "type": "boolean"
+    },
+    "x": {
+     "type": "integer"
+    },
+    "y": {
+     "type": "integer"
+    }
+   }
+  }
+ },
+ {
+  "name": "ael",
+  "description": "AE 锁定：an=true 锁定当前曝光，an=false 解除。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "an": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "an"
+   ]
+  }
+ },
+ {
+  "name": "bild",
+  "description": "返回画面：'live' 是取景画面（JPEG），'anzeige' 是应用界面（状态行、Fn 网格、菜单）按正确比例输出的 PNG，'beides' 两者都要。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "quelle": {
+     "type": "string",
+     "enum": [
+      "live",
+      "anzeige",
+      "beides"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "name": "log",
+  "description": "应用日志的最后若干行（按键、设置、错误、相机应答）。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "zeilen": {
+     "type": "integer",
+     "description": "行数，默认 60，最多 400"
+    }
+   }
+  }
+ },
+ {
+  "name": "parameter",
+  "description": "诊断：读取相机的原始参数（key=value），也可以直接写入，绕过应用的检查。'filter' 只输出包含该文本的键。'setzen'（设置）是一个对象：键 → 值。返回相机会是否接受，以及之后的数值。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "filter": {
+     "type": "string"
+    },
+    "setzen": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "dateien",
+  "description": "列出存储卡上的文件：'OMKAMERA'（延时视频、设置）、'DCIM'（最新的照片文件夹）或某个子文件夹，如 'DCIM/10061114'。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "ordner": {
+     "type": "string"
+    }
+   }
+  }
+ },
+ {
+  "name": "jpeg_test",
+  "description": "诊断：用索尼硬件 JpegExporter 以多个质量等级重新编码存储卡上的 JPEG，并逐级报告文件大小和错误。不给 'datei'（文件）时使用 DCIM 文件夹中最新的 JPEG。测试文件写入卡上的 OMKTEST，可用 loeschen=true 删除。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "datei": {
+     "type": "string",
+     "description": "卡上的路径，例如 /mnt/sdcard/DCIM/100MSDCF/DSC01234.JPG"
+    },
+    "stufen": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "编码器使用的质量值，默认 1、2、3"
+    },
+    "loeschen": {
+     "type": "boolean",
+     "description": "测量后删除测试文件，默认 true"
+    }
+   }
+  }
+ },
+ {
+  "name": "rawtest",
+  "description": "实验阶段 3c：通过索尼的快门序列回调取得下一张（或几张）RAW 数据。modus 为 'durchreiche'（直通）时用标准滤镜显影一张并保存；'addition' 用 RAW 相加滤镜合成 'anzahl' 张（2–8）；'hdr' 拍三张（0、−EV、+EV；anzahl 为 EV 间距 1–3，默认 2）并用 HDR 滤镜显影；'status' 返回上次尝试的结果。详情见日志（'rawlab' 行）。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "modus": {
+     "type": "string",
+     "enum": [
+      "status",
+      "durchreiche",
+      "addition",
+      "hdr"
+     ]
+    },
+    "anzahl": {
+     "type": "integer",
+     "description": "合成用的张数，默认 2"
+    }
+   }
+  }
+ },
+ {
+  "name": "verarbeiten",
+  "description": "阶段 3c：在应用内转换存储卡上的 ARW 文件，或合成多张。art 为 'dng'（无损，含镜头数据）、'tiff'（16 位）或 'png'（16 或 8 位，简单显影到 sRGB），作用于最新的一张 ARW 或 'datei'（文件）；'heic' 与 'avif'（实验性，8 位、分块网格、较慢）；'mittel'（平均）、'summe'（相加）、'maximum'（星轨）和 'fokus'（焦点堆栈）作用于最新的 'anzahl' 张 ARW，结果为 DNG。'status' 显示进度和上次结果，'abbrechen' 取消。结果保存在卡上的 OMKAMERA 中。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "art": {
+     "type": "string",
+     "enum": [
+      "status",
+      "abbrechen",
+      "dng",
+      "tiff",
+      "png",
+      "heic",
+      "avif",
+      "mittel",
+      "summe",
+      "maximum",
+      "fokus"
+     ]
+    },
+    "datei": {
+     "type": "string",
+     "description": "ARW 的文件名或路径，例如 DSC05935.ARW"
+    },
+    "anzahl": {
+     "type": "integer",
+     "description": "要合成的最新 ARW 张数，默认 3"
+    },
+    "bit": {
+     "type": "integer",
+     "enum": [
+      8,
+      16
+     ],
+     "description": "PNG 的位深，会记住为设置"
+    },
+    "qualitaet": {
+     "type": "integer",
+     "description": "HEIC/AVIF：质量 50、60、70、80 或 90（会记住）"
+    },
+    "mp": {
+     "type": "integer",
+     "enum": [
+      24,
+      12,
+      6
+     ],
+     "description": "HEIC/AVIF：输出尺寸（百万像素，会记住）"
+    },
+    "kerne": {
+     "type": "integer",
+     "enum": [
+      2,
+      4
+     ],
+     "description": "AVIF：线程数（会记住）"
+    }
+   }
+  }
+ },
+ {
+  "name": "zeitraffer",
+  "description": "阶段 4：延时摄影（LRT）。aktion 为 'status' 显示状态；'rampe' 在 'minuten' 分钟内把间隔渐变到 'ziel' 秒；'rampe_stopp' 停止；'heller'/'dunkler'（更亮/更暗）把 Holy Grail 参考移动 1/3 EV；'setzen' 像菜单一样设置选项（'schluessel'（键）与 'wert'（值）：interval 为十分之一秒计的间隔、count 张数、bulb 秒数、at 0/1 = 延迟/时刻、ath/atm 开始时间、delay 延迟、win 0/1、wfrom/wto 小时、wdays 位掩码 周一=1、hg 0/1/-1、isomax、isomin、film 每秒帧数、rampto、rampmin）。用流程 '延时摄影（LRT）' 和快门键启动。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "aktion": {
+     "type": "string",
+     "enum": [
+      "status",
+      "rampe",
+      "rampe_stopp",
+      "heller",
+      "dunkler",
+      "setzen"
+     ]
+    },
+    "ziel": {
+     "type": "number",
+     "description": "目标间隔（秒）"
+    },
+    "minuten": {
+     "type": "integer",
+     "description": "渐变时长（分钟）"
+    },
+    "schluessel": {
+     "type": "string"
+    },
+    "wert": {
+     "type": "integer"
+    }
+   }
+  }
+ },
+ {
+  "name": "objektiv",
+  "description": "手动镜头（无触点的镜头，仅在支持该功能的相机上可用——例如 a7 系列）：把名称、焦距和光圈写入每张照片的 EXIF，并把 SteadyShot 设为该焦距。不带参数时显示当前状态。'an'=false 切回相机自身的数据。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "an": {
+     "type": "boolean",
+     "description": "打开或关闭镜头数据"
+    },
+    "name": {
+     "type": "string",
+     "description": "写入 EXIF 的镜头名称，例如 'Helios 44-2 58mm F2'；留空则由焦距和光圈生成"
+    },
+    "brennweite": {
+     "type": "integer",
+     "description": "焦距（mm，8–1000）"
+    },
+    "blende_offen": {
+     "type": "number",
+     "description": "镜头的最大光圈，例如 2"
+    },
+    "blende": {
+     "type": "number",
+     "description": "镜头上设定的光圈，例如 5.6"
+    }
+   }
+  }
+ },
+ {
+  "name": "uhr",
+  "description": "时钟：'status' 显示应用使用的时间（日志、延时开始时间、时间窗）以及相机的索尼时钟（EXIF、文件夹名）及其偏差。'ntp' 与时间服务器同步（路由器或 pool.ntp.org，欧盟夏令时）；'setzen' 从电脑取 'zeit_ms'（自 1970 年起的毫秒数，UTC）。a6000 不允许应用设置其索尼时钟；此时应用会记住偏差并使用正确时间。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "aktion": {
+     "type": "string",
+     "enum": [
+      "status",
+      "ntp",
+      "setzen"
+     ]
+    },
+    "zeit_ms": {
+     "type": "integer",
+     "description": "当前时间，自 1970 年起的毫秒数（UTC），仅用于 'setzen'"
+    }
+   }
+  }
+ },
+ {
+  "name": "system",
+  "description": "在相机 Linux 侧以 root 权限做系统诊断，只读且只用固定查询：'system'（内核、运行时间、负载、内存、核心与频率）、'speicher'（/proc/meminfo）、'prozesse'（按内存占用的全部进程）、'log'（Android 日志最后 600 行，不含电池信息）、'ablauf'（应用切换、Android 休眠与唤醒）、'cpu'（处理器）。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "was": {
+     "type": "string",
+     "enum": [
+      "system",
+      "speicher",
+      "prozesse",
+      "log",
+      "ablauf",
+      "cpu"
+     ]
+    }
+   }
+  }
+ }
+]

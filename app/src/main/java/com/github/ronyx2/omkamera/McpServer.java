@@ -92,7 +92,7 @@ public class McpServer {
             } else if (method.equals("ping")) {
                 result = new JSONObject();
             } else if (method.equals("tools/list")) {
-                result = new JSONObject().put("tools", new JSONArray(host.asset(L.english() ? "mcp_tools_en.json" : "mcp_tools.json")));
+                result = new JSONObject().put("tools", new JSONArray(host.asset(L.asset("mcp_tools.json"))));
             } else if (method.equals("tools/call")) {
                 JSONObject params = req.optJSONObject("params");
                 String name = params != null ? params.optString("name") : "";

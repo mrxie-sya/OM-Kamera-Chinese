@@ -15,18 +15,24 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Language of the camera display. The app is written in German; for English every text is
- * translated where it is drawn ({@link #t}), so the German code paths stay unchanged.
+ * Language of the camera display. The app is written in German; for every other language each
+ * text is translated where it is drawn ({@link #t}), so the German code paths stay unchanged.
  *
- * Translation: first the whole text (assets/lang/en.tsv), otherwise known German pieces inside
- * the text are replaced (for texts that are put together, such as "nach 10 min"). Texts that
- * stay German are collected and can be listed on the debug page (/api/i18n).
+ * Translation: first the whole text (assets/lang/&lt;code&gt;.tsv), otherwise known German pieces
+ * inside the text are replaced (for texts that are put together, such as "nach 10 min"). Texts
+ * that stay German are collected and can be listed on the debug page (/api/i18n).
  */
 public final class L {
 
-    public static final String[] CHOICES = {"wie Kamera", "Deutsch", "English"};
+    /** Setup row: 0 = as camera (Android language), then one entry per language file */
+    public static final String[] CHOICES = {"wie Kamera", "Deutsch", "English", "中文"};
+    /** Language file for a choice, null = take the Android language */
+    private static final String[] CODES = {null, "de", "en", "zh"};
 
-    private static boolean english;
+    /** Language of the display; "de" means the original German texts are shown */
+    private static String current = "de";
+    /** Language whose file is currently in the tables below, null = none */
+    private static String loadedLang;
     private static final Map<String, String> FULL = new HashMap<String, String>();
     /** German pieces, longest first */
     private static final List<String[]> PIECES = new ArrayList<String[]>();
@@ -34,35 +40,70 @@ public final class L {
     private static final List<Object[]> PATTERNS = new ArrayList<Object[]>();
     private static final Map<String, String> CACHE = new HashMap<String, String>();
     private static final Set<String> MISSING = new LinkedHashSet<String>();
-    private static boolean loaded;
 
     private L() {
     }
 
-    /** 0 = as camera (Android language), 1 = German, 2 = English */
+    /** 0 = as camera (Android language), otherwise an index into {@link #CHOICES} */
     public static synchronized void init(Context ctx, int choice) {
-        boolean en;
-        if (choice == 1) {
-            en = false;
-        } else if (choice == 2) {
-            en = true;
-        } else {
-            en = !"de".equals(Locale.getDefault().getLanguage());
+        String code = choice >= 0 && choice < CODES.length ? CODES[choice] : null;
+        if (code == null) {
+            code = systemCode();
         }
-        if (en && !loaded) {
-            load(ctx);
+        if (!"de".equals(code) && !code.equals(loadedLang)) {
+            load(ctx, code);
         }
-        english = en;
+        current = code;
         CACHE.clear();
     }
 
-    public static boolean english() {
-        return english;
+    /** The Android language, limited to the ones that have a file */
+    private static String systemCode() {
+        String l = Locale.getDefault().getLanguage();
+        if ("de".equals(l)) {
+            return "de";
+        }
+        return "zh".equals(l) ? "zh" : "en";
     }
 
-    private static void load(Context ctx) {
+    /** Language code of the display: "de", "en" or "zh" */
+    public static String language() {
+        return current;
+    }
+
+    /** True while the display is not German */
+    public static boolean translated() {
+        return !"de".equals(current);
+    }
+
+    public static boolean english() {
+        return "en".equals(current);
+    }
+
+    public static boolean chinese() {
+        return "zh".equals(current);
+    }
+
+    /**
+     * Name of a German asset in the display language: "remote.html" becomes "remote_en.html" or
+     * "remote_zh.html" (the German file keeps its plain name).
+     */
+    public static String asset(String name) {
+        if ("de".equals(current)) {
+            return name;
+        }
+        int dot = name.lastIndexOf('.');
+        return dot < 0 ? name + "_" + current : name.substring(0, dot) + "_" + current + name.substring(dot);
+    }
+
+    private static void load(Context ctx, String code) {
+        FULL.clear();
+        PIECES.clear();
+        PATTERNS.clear();
+        CACHE.clear();
+        MISSING.clear();
         try {
-            BufferedReader r = new BufferedReader(new InputStreamReader(ctx.getAssets().open("lang/en.tsv"), "UTF-8"));
+            BufferedReader r = new BufferedReader(new InputStreamReader(ctx.getAssets().open("lang/" + code + ".tsv"), "UTF-8"));
             String line;
             while ((line = r.readLine()) != null) {
                 int tab = line.indexOf('\t');
@@ -70,15 +111,15 @@ public final class L {
                     continue;
                 }
                 String de = unescape(line.substring(0, tab));
-                String en = unescape(line.substring(tab + 1));
+                String tr = unescape(line.substring(tab + 1));
                 if (de.startsWith("re:")) {
-                    PATTERNS.add(new Object[] {java.util.regex.Pattern.compile(de.substring(3)), en});
+                    PATTERNS.add(new Object[] {java.util.regex.Pattern.compile(de.substring(3)), tr});
                     continue;
                 }
-                FULL.put(de, en);
+                FULL.put(de, tr);
                 int n = letters(de);
                 if (n >= 3 || (n == 2 && n < de.length())) {
-                    PIECES.add(new String[] {de, en});
+                    PIECES.add(new String[] {de, tr});
                 }
             }
             r.close();
@@ -88,7 +129,7 @@ public final class L {
                     return b[0].length() - a[0].length();
                 }
             });
-            loaded = true;
+            loadedLang = code;
         } catch (Exception e) {
             Log.error("lang", e);
         }
@@ -111,7 +152,7 @@ public final class L {
 
     /** The text in the display language */
     public static String t(String s) {
-        if (!english || s == null || s.length() == 0) {
+        if ("de".equals(current) || s == null || s.length() == 0) {
             return s;
         }
         synchronized (L.class) {
@@ -125,7 +166,7 @@ public final class L {
             }
             CACHE.put(s, r);
             boolean untouched = r.equals(s) && !FULL.containsKey(s) && hasLowerWord(s);
-            if ((untouched || looksGerman(r)) && MISSING.size() < 2000) {
+            if ((untouched || looksGerman(r) || ("zh".equals(current) && hasLowerWord(r))) && MISSING.size() < 2000) {
                 MISSING.add(s);
             }
             return r;
@@ -232,7 +273,7 @@ public final class L {
 
     /** Translates a text line by line (status pages) */
     public static String lines(String s) {
-        if (!english || s == null) {
+        if ("de".equals(current) || s == null) {
             return s;
         }
         String[] ls = s.split("\n", -1);
@@ -249,7 +290,7 @@ public final class L {
     /** Texts that stayed German, for completing the translation */
     public static synchronized String missing() {
         StringBuilder sb = new StringBuilder();
-        sb.append(english ? "Sprache: English\n" : "Sprache: Deutsch (keine Sammlung)\n");
+        sb.append("Sprache: ").append("de".equals(current) ? "Deutsch (keine Sammlung)" : current).append('\n');
         sb.append(MISSING.size()).append(" Texte ohne Übersetzung\n\n");
         for (String s : MISSING) {
             sb.append(s.replace("\n", "\\n")).append(" \t→ ").append(CACHE.containsKey(s) ? CACHE.get(s).replace("\n", "\\n") : "").append('\n');

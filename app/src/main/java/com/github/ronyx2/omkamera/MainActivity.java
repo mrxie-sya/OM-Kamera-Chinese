@@ -88,7 +88,7 @@ public class MainActivity extends Activity implements SurfaceHolder.Callback, Ca
     @Override
     public void applyLanguage() {
         L.init(this, getSharedPreferences("ui", MODE_PRIVATE).getInt("lang", 0));
-        Log.info("Sprache: " + (L.english() ? "English" : "Deutsch"));
+        Log.info("Sprache: " + L.language());
         redraw();
     }
 
@@ -1032,10 +1032,10 @@ public class MainActivity extends Activity implements SurfaceHolder.Callback, Ca
     private DebugServer.Response debugHandle(DebugServer.Request r) {
         String path = r.path;
         if (path.equals("/")) {
-            return DebugServer.Response.text(200, "text/html", asset(L.english() ? "debug_en.html" : "debug.html"));
+            return DebugServer.Response.text(200, "text/html", asset(L.asset("debug.html")));
         }
         if (path.equals("/remote")) {
-            return DebugServer.Response.text(200, "text/html", asset(L.english() ? "remote_en.html" : "remote.html"));
+            return DebugServer.Response.text(200, "text/html", asset(L.asset("remote.html")));
         }
         if (path.equals("/log")) {
             return text(Log.tail(64 * 1024));
