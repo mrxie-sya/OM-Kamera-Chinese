@@ -31,7 +31,7 @@ _（本项目中文化由 AI 完成，尚未在相机上实测，详见 [Release
 |---|---|
 | ![延时摄影](docs/screenshots/13-time-lapse.png) | ![时间窗](docs/screenshots/14-time-lapse-window.png) |
 
-| 圣杯曝光渐变 | 机内 RAW 处理 |
+| 曝光渐变 | 机内 RAW 处理 |
 |---|---|
 | ![圣杯](docs/screenshots/15-holy-grail.png) | ![RAW 处理](docs/screenshots/16-raw-processing.png) |
 
