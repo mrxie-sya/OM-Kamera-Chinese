@@ -1,7 +1,9 @@
 [English](README.md) | **简体中文**
 
 # OM Kamera
-（本项目中文化由AI完成，暂时未测试，故不提供Releases）
+
+_（本项目中文化由 AI 完成，尚未在相机上实测，详见 [Releases](../../releases) 中的社区构建。）_
+
 为**搭载 PlayMemories Camera Apps 的索尼相机**开发的开源相机软件 —— 覆盖 2012 至 2016 年的 28 款机型，
 从 NEX-5R 到 a6500 和 RX100 V。OM Kamera 完整替换拍摄界面 —— 实时取景、菜单、Fn 菜单、连拍流程 —— 且**无需刷机**：
 它以应用形式运行在索尼未改动的固件之上，基于 [OpenMemories](https://github.com/ma1co/OpenMemories-Framework) 构建。
