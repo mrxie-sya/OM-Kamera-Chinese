@@ -8,7 +8,7 @@ _（本项目中文化由 AI 完成，尚未在相机上实测，详见 [Release
 从 NEX-5R 到 a6500 和 RX100 V。OM Kamera 完整替换拍摄界面 —— 实时取景、菜单、Fn 菜单、连拍流程 —— 且**无需刷机**：
 它以应用形式运行在索尼未改动的固件之上，基于 [OpenMemories](https://github.com/ma1co/OpenMemories-Framework) 构建。
 
-亮点：仿索尼新机型的菜单、圣杯延时摄影、机内 RAW 合成、浏览器遥控，以及一套 **MCP 接口** ——
+亮点：仿索尼新机型的菜单、昼夜渐变延时、机内 RAW 合成、浏览器遥控，以及一套 **MCP 接口** ——
 这个开放标准让 Claude 等 AI 助手能够调用工具，你可以用日常语言提出要求，由助手来操作相机。
 
 已在 a6000 与 a7II 上测试；理论上所有 PlayMemories 机型都能运行 —— 见[支持机型](#支持机型)，
@@ -31,7 +31,7 @@ _（本项目中文化由 AI 完成，尚未在相机上实测，详见 [Release
 |---|---|
 | ![延时摄影](docs/screenshots/13-time-lapse.png) | ![时间窗](docs/screenshots/14-time-lapse-window.png) |
 
-| 曝光渐变 | 机内 RAW 处理 |
+| 昼夜渐变延时 | 机内 RAW 处理 |
 |---|---|
 | ![圣杯](docs/screenshots/15-holy-grail.png) | ![RAW 处理](docs/screenshots/16-raw-processing.png) |
 
