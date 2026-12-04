@@ -4,6 +4,30 @@
 
 The project had no changelog; this file starts with the Chinese localization.
 
+## 2026-12-04 · On-camera fixes (zh2)
+
+### Fixed
+
+* **Chinese rendered as boxes**: the camera's system font (Droid Sans) has no CJK glyphs, so
+  anything drawn with `Typeface.DEFAULT` came out as tofu. The APK now ships a subset of
+  Noto Sans SC (227 KB regular, 228 KB bold) covering the 628 characters actually used by
+  `zh.tsv` and the sources, plus Latin, German umlauts and common punctuation.
+  `Fonts.init()` loads it in `onCreate` before any view exists; all 33
+  `Typeface.DEFAULT` / `Typeface.DEFAULT_BOLD` uses in `OverlayView` now use it, with the
+  system font as fallback.
+* **App appeared to quit after playback**: the `AppInfoReceive` broadcast lists `KEY_PLAY` in
+  `pullingback_key`, so the playback button ends the app and hands control back to the camera.
+  `resume_key` used to be empty, so leaving playback landed on the stock shooting screen and
+  looked like a crash. `resume.play` now defaults to on and registers `KEY_PLAY`, so the
+  camera reopens the app when playback is left with that key; the setting can still be
+  switched back to "playback only".
+
+### Changed
+
+* Version `0.18.4-zh2` (versionCode 87); the APK grows from 1.92 MB to 2.21 MB.
+* New `app/src/main/assets/fonts/omk_cjk.ttf` and `omk_cjk_bold.ttf` (OFL, see
+  `third_party_licenses.txt`).
+
 ## 2026-12-02 · Chinese (zh-CN) display language
 
 ### Added

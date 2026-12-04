@@ -126,6 +126,8 @@ public class MainActivity extends Activity implements SurfaceHolder.Callback, Ca
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         Log.init();
+        // 相机系统字体没有中文字形：必须在创建界面控件之前换成内置字体
+        Fonts.init(this);
 
         FrameLayout root = new FrameLayout(this);
         SurfaceView surface = new SurfaceView(this);

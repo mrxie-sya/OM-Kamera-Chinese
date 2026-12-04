@@ -379,8 +379,12 @@ public class Ui {
 
     public int standbyMinutes() { return standbyMinutes; }
 
-    /** Experiment: playback key as resume key (back from playback into the app) */
-    public boolean resumePlay() { return prefs.getBoolean("resume.play", false); }
+    /**
+     * Experiment: playback key as resume key (back from playback into the app).
+     * Default on: without it the camera drops back to its own shooting screen after playback,
+     * which looks like the app had quit.
+     */
+    public boolean resumePlay() { return prefs.getBoolean("resume.play", true); }
 
     // ---- update notice (the remote page asks GitHub, the camera remembers the answer) ----
 

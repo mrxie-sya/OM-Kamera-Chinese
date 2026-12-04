@@ -14,7 +14,13 @@ as Claude use tools, so you can ask the assistant in plain language and it opera
 Tested on the a6000 and a7II; it should run on all PlayMemories cameras – see [Cameras](#cameras),
 reports welcome.
 
-The display is available in **English, German and Chinese** (Setup → Sprache / Language).
+The display is available in **English, German and Chinese** (Setup → Sprache / Language). The
+Chinese UI does not rely on the camera's fonts: the APK ships a subset of Noto Sans SC covering
+every character used by the word list, see `app/src/main/assets/fonts/`.
+
+The playback button opens Sony's gallery; by default the camera then reopens OM Kamera when
+playback is left with the same button instead of dropping back to the stock screen. Set the
+playback key to "playback only" to opt out.
 
 > Status: personal project, works well on the author's cameras. Use at your own risk –
 > the app talks to undocumented camera interfaces.

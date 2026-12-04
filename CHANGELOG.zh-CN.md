@@ -4,6 +4,25 @@
 
 本文件记录 OM Kamera 的改动。原项目未维护变更日志，此文件从加入中文支持开始记录。
 
+## 2026-12-04 · 实机问题修复（zh2）
+
+### 修复
+
+* **中文显示成方框**：相机系统字体（Droid Sans）没有 CJK 字形，`Typeface.DEFAULT` 渲染中文
+  只能画出方框。现随 APK 内置思源黑体（Noto Sans SC）子集：常规 227 KB、粗体 228 KB，
+  覆盖 `zh.tsv` 与源码里实际出现的 628 个字符（汉字 541 个）以及拉丁字母、德文变音和常用标点。
+  `Fonts.init()` 在 `onCreate` 创建任何控件之前加载；`OverlayView` 中 33 处
+  `Typeface.DEFAULT` / `Typeface.DEFAULT_BOLD` 改为内置字体，加载失败时回退系统字体
+* **打开相册后回不到应用**：`AppInfoReceive` 广播的 `pullingback_key` 含 `KEY_PLAY`，
+  按回放键会结束本应用、把控制权交还相机；原先 `resume_key` 默认为空，从相册退出后停在
+  原版拍摄界面，看起来像应用被关掉了。现在 `resume.play` 默认开启，`resume_key` 注册
+  `KEY_PLAY`，用回放键离开相册时由相机重新拉起本应用；设置里仍可切回「仅回放」
+
+### 变更
+
+* 版本 `0.18.4-zh2`（versionCode 87），APK 由 1.92 MB 增至 2.21 MB
+* 新增 `app/src/main/assets/fonts/omk_cjk.ttf` 与 `omk_cjk_bold.ttf`（OFL 许可，见 `third_party_licenses.txt`）
+
 ## 2026-12-02 · 中文支持（zh-CN）
 
 ### 新增

@@ -48,7 +48,7 @@ public class OverlayView extends View {
     public OverlayView(Context context) {
         super(context);
         stroke.setStyle(Paint.Style.STROKE);
-        text.setTypeface(Typeface.DEFAULT);
+        text.setTypeface(Fonts.normal());
     }
 
     public void setUi(Ui ui) {
@@ -184,7 +184,7 @@ public class OverlayView extends View {
                 t = s.currentText(p);
                 icon = hasIcon(id, value);
             }
-            text.setTypeface(Typeface.DEFAULT_BOLD);
+            text.setTypeface(Fonts.bold());
             float w = icon ? h : text.measureText(t) + 2 * pad;
             if (x + w > limit) {
                 // Larger display: what does not fit goes into a second row (full width there)
@@ -203,10 +203,10 @@ public class OverlayView extends View {
             if (!icon || !Icons.draw(c, id, value, x + w / 2, y + h / 2, Theme.ICON * u, Theme.TEXT)) {
                 drawText(c, t, x + pad, y + h / 2 + Theme.TEXT_SMALL * u * 0.36f, Theme.TEXT);
             }
-            text.setTypeface(Typeface.DEFAULT);
+            text.setTypeface(Fonts.normal());
             x += w + 6 * u;
         }
-        text.setTypeface(Typeface.DEFAULT);
+        text.setTypeface(Fonts.normal());
         statusBottom = y + h;
     }
 
@@ -217,7 +217,7 @@ public class OverlayView extends View {
         float pad = Theme.PAD * u;
         int mode = ui.batteryMode();
         textSize(Theme.TEXT_SMALL);
-        text.setTypeface(Typeface.DEFAULT_BOLD);
+        text.setTypeface(Fonts.bold());
         String t = level >= 0 ? level + "%" : "?";
         float y = pad;
         float l = vw - pad + 6 * u;
@@ -240,7 +240,7 @@ public class OverlayView extends View {
                 c.drawRect(bl + 3 * u, bt + 3 * u, bl + 3 * u + inner, bb - 3 * u, fill);
             }
             drawText(c, t, bl + bodyW + 6 * u, y + h / 2 + Theme.TEXT_SMALL * u * 0.36f, color);
-            text.setTypeface(Typeface.DEFAULT);
+            text.setTypeface(Fonts.normal());
             if (ui.batteryPlugged()) {
                 // Charging: lightning bolt over the battery body
                 bolt.reset();
@@ -266,7 +266,7 @@ public class OverlayView extends View {
             // Remaining pictures with a small memory card symbol
             String n = String.valueOf(ui.remainingShots());
             textSize(Theme.TEXT_SMALL);
-            text.setTypeface(Typeface.DEFAULT_BOLD);
+            text.setTypeface(Fonts.bold());
             float cw = 13 * u;
             float ww = cw + 6 * u + text.measureText(n) + 2 * pad;
             float cl = leftEdge - 6 * u - ww;
@@ -284,7 +284,7 @@ public class OverlayView extends View {
             stroke.setStrokeWidth(2 * u);
             c.drawPath(card, stroke);
             drawText(c, n, cx0 + cw + 6 * u, y + h / 2 + Theme.TEXT_SMALL * u * 0.36f, shotsColor);
-            text.setTypeface(Typeface.DEFAULT);
+            text.setTypeface(Fonts.normal());
             leftEdge = cl;
             l = cl;
         }
@@ -652,12 +652,12 @@ public class OverlayView extends View {
         int[] pt = ui.session().magnificationPoint();
         float pad = Theme.PAD * u;
         textSize(Theme.TEXT_LARGE);
-        text.setTypeface(Typeface.DEFAULT_BOLD);
+        text.setTypeface(Fonts.bold());
         String t = "Fokuslupe " + (label != null ? label : "");
         float tw = text.measureText(t);
         roundRect(c, pad, pad, pad + tw + 24 * u, pad + 44 * u, Theme.PANEL);
         drawText(c, t, pad + 12 * u, pad + 32 * u, Theme.ACCENT);
-        text.setTypeface(Typeface.DEFAULT);
+        text.setTypeface(Fonts.normal());
         if (pt != null) {
             // Map of the whole picture with the magnified part
             float mw = 120 * u, mh = 80 * u;
@@ -744,7 +744,7 @@ public class OverlayView extends View {
             return;
         }
         textSize(Theme.TEXT_NORMAL);
-        text.setTypeface(Typeface.DEFAULT_BOLD);
+        text.setTypeface(Fonts.bold());
         float w = text.measureText(t) + 40 * u;
         float top = belowStatus();
         roundRect(c, (vw - w) / 2, top, (vw + w) / 2, top + 38 * u, Theme.PANEL_SOLID);
@@ -753,7 +753,7 @@ public class OverlayView extends View {
         fill.setColor((alpha << 24) | 0xE53935);
         c.drawCircle((vw - w) / 2 + 18 * u, top + 19 * u, 6 * u, fill);
         drawText(c, t, (vw - w) / 2 + 30 * u, top + 27 * u, Theme.TEXT);
-        text.setTypeface(Typeface.DEFAULT);
+        text.setTypeface(Fonts.normal());
         postInvalidateDelayed(250);
     }
 
@@ -775,10 +775,10 @@ public class OverlayView extends View {
         android.graphics.RectF arc = new android.graphics.RectF(cx - r + 4 * u, cy - r + 4 * u, cx + r - 4 * u, cy + r - 4 * u);
         c.drawArc(arc, -90, 360 * (1 - frac), false, stroke);
         textSize(Theme.TEXT_LARGE * 3);
-        text.setTypeface(Typeface.DEFAULT_BOLD);
+        text.setTypeface(Fonts.bold());
         String t = String.valueOf(left);
         drawText(c, t, cx - text.measureText(t) / 2, cy + Theme.TEXT_LARGE * 3 * u * 0.36f, Theme.TEXT);
-        text.setTypeface(Typeface.DEFAULT);
+        text.setTypeface(Fonts.normal());
         postInvalidateDelayed(100);
     }
 
@@ -923,7 +923,7 @@ public class OverlayView extends View {
         // Mode badge
         String mode = ui.modeName();
         textSize(Theme.TEXT_LARGE);
-        text.setTypeface(Typeface.DEFAULT_BOLD);
+        text.setTypeface(Fonts.bold());
         float bw = Math.max(h - 12 * u, text.measureText(mode) + 16 * u);
         roundRect(c, 8 * u, top + 6 * u, 8 * u + bw, getHeight() - 6 * u, Theme.ACCENT);
         drawText(c, mode, 8 * u + (bw - text.measureText(mode)) / 2, getHeight() - 17 * u, Theme.ACCENT_TEXT);
@@ -971,7 +971,7 @@ public class OverlayView extends View {
                 c.drawRect(x, getHeight() - 10 * u, x + tw, getHeight() - 7 * u, fill);
             }
         }
-        text.setTypeface(Typeface.DEFAULT);
+        text.setTypeface(Fonts.normal());
     }
 
     private String valueOf(String id, CameraSession.Params p) {
@@ -1023,9 +1023,9 @@ public class OverlayView extends View {
                 // Icon replaces the value text
             } else {
                 textSize(Theme.TEXT_NORMAL);
-                text.setTypeface(Typeface.DEFAULT_BOLD);
+                text.setTypeface(Fonts.bold());
                 drawFitted(c, available ? s.currentText(p) : "–", l + 6 * u, t + cellH - 14 * u, cellW - 12 * u, valueColor);
-                text.setTypeface(Typeface.DEFAULT);
+                text.setTypeface(Fonts.normal());
             }
         }
 
@@ -1054,7 +1054,7 @@ public class OverlayView extends View {
         float base = b - 12 * u;
         float[] widths = new float[values.size()];
         for (int i = 0; i < values.size(); i++) {
-            text.setTypeface(i == cur ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+            text.setTypeface(i == cur ? Fonts.bold() : Fonts.normal());
             widths[i] = text.measureText(s.display(p, values.get(i)));
         }
         // Start so that the current value sits in the middle of the strip
@@ -1069,16 +1069,16 @@ public class OverlayView extends View {
             String v = s.display(p, values.get(i));
             if (i == cur) {
                 roundRect(c, x - 8 * u, base - Theme.TEXT_NORMAL * u - 2 * u, x + widths[i] + 8 * u, base + 7 * u, Theme.ACCENT);
-                text.setTypeface(Typeface.DEFAULT_BOLD);
+                text.setTypeface(Fonts.bold());
                 drawText(c, v, x, base, Theme.ACCENT_TEXT);
             } else {
-                text.setTypeface(Typeface.DEFAULT);
+                text.setTypeface(Fonts.normal());
                 drawText(c, v, x, base, Theme.TEXT_DIM);
             }
             x += widths[i] + gap;
         }
         c.restore();
-        text.setTypeface(Typeface.DEFAULT);
+        text.setTypeface(Fonts.normal());
     }
 
     // ---- menu ----
@@ -1112,7 +1112,7 @@ public class OverlayView extends View {
                     sel ? color : Theme.TEXT_DIM)) {
                 tx += iconS + 8 * u;
             }
-            text.setTypeface(sel ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+            text.setTypeface(sel ? Fonts.bold() : Fonts.normal());
             // Long names like "Belichtung/Farbe" get a slightly smaller font instead of "…"
             float size = Theme.TEXT_NORMAL;
             textSize(size);
@@ -1122,7 +1122,7 @@ public class OverlayView extends View {
             }
             drawFitted(c, Ui.TABS[i], tx, t + tabH - 17 * u, tabW - tx - 4 * u, sel ? Theme.TEXT : Theme.TEXT_DIM);
         }
-        text.setTypeface(Typeface.DEFAULT);
+        text.setTypeface(Fonts.normal());
         stroke.setColor(Theme.LINE);
         stroke.setStrokeWidth(1);
         c.drawLine(tabW + pad, pad, tabW + pad, getHeight() - pad, stroke);
@@ -1135,10 +1135,10 @@ public class OverlayView extends View {
         String subTitle = ui.subTitle();
         if (subTitle != null) {
             textSize(Theme.TEXT_SMALL);
-            text.setTypeface(Typeface.DEFAULT_BOLD);
+            text.setTypeface(Fonts.bold());
             int color = Theme.TAB_COLORS[ui.tab() % Theme.TAB_COLORS.length];
             drawText(c, "‹  " + subTitle, left + 6 * u, top + 22 * u, color);
-            text.setTypeface(Typeface.DEFAULT);
+            text.setTypeface(Fonts.normal());
             top += 34 * u;
         }
 
@@ -1152,7 +1152,7 @@ public class OverlayView extends View {
             if (row.header) {
                 // Group header with a thin line, in the colour of the tab
                 textSize(Theme.TEXT_SMALL);
-                text.setTypeface(Typeface.DEFAULT_BOLD);
+                text.setTypeface(Fonts.bold());
                 int color = Theme.TAB_COLORS[ui.tab() % Theme.TAB_COLORS.length];
                 float hx = left + 6 * u;
                 float hs = 18 * u;
@@ -1164,7 +1164,7 @@ public class OverlayView extends View {
                 stroke.setColor(0x33FFFFFF);
                 stroke.setStrokeWidth(1);
                 c.drawLine(hx + 10 * u + tw, t + rowH - 20 * u, right, t + rowH - 20 * u, stroke);
-                text.setTypeface(Typeface.DEFAULT);
+                text.setTypeface(Fonts.normal());
                 continue;
             }
             boolean sel = i == ui.row() && ui.focus() != Ui.MenuFocus.TABS;
@@ -1185,11 +1185,11 @@ public class OverlayView extends View {
             }
             float valueW = 0;
             if (value != null && value.length() > 0) {
-                text.setTypeface(editing ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+                text.setTypeface(editing ? Fonts.bold() : Fonts.normal());
                 valueW = Math.min(text.measureText(value), (right - left) * 0.55f);
                 int vc = editing ? Theme.ACCENT : available ? Theme.TEXT_DIM : Theme.TEXT_DISABLED;
                 drawFitted(c, value, right - 10 * u - valueW, t + rowH - 14 * u, valueW + 1, vc);
-                text.setTypeface(Typeface.DEFAULT);
+                text.setTypeface(Fonts.normal());
                 // Icon of the current value next to it, where the setting has one (drive, WB …)
                 if (row.setting != null && available) {
                     float is = 24 * u;
